@@ -1,0 +1,557 @@
+{
+"Expected_Knowledge": [
+"CF4A",
+"CF231A",
+"CF546A"
+],
+"Fast_IO": [
+"CF546D"
+],
+"Casework": [
+"CF581D"
+],
+"Complete_Rec": [
+"CF581D"
+],
+"Conclusion": [
+"CF1593A",
+"CF1560B",
+"CF1914C",
+"CF1566B",
+"CF1624D",
+"CF1772D",
+"CF1873G",
+"CF2292B",
+"CF2257C",
+"CF1359C",
+"CF803D",
+"CF1077D",
+"CF2060E",
+"CF404C",
+"CF1873E",
+"CF1557B",
+"CF1223C",
+"CF1468D",
+"CF1792C",
+"CF51C",
+"CF1856C",
+"CF1638D",
+"CF1620E",
+"CF1775D",
+"CF1690G",
+"CF1108E2",
+"CF1622C",
+"CF2021C2",
+"CF2044G1",
+"CF2044G2",
+"CF2181M",
+"CF1251D",
+"CF1702E",
+"CF412D",
+"CF2071C",
+"CF1902D",
+"CF2253D",
+"CF1833E",
+"CF862E",
+"CF847B",
+"CF1244E",
+"CF2258C",
+"CF358C",
+"CF2232C2",
+"CF2275E",
+"CF2271D",
+"CF2276E",
+"CF2276D",
+"CF2290G2",
+"CF700B",
+"CF1288D",
+"CF2064D",
+"CF2118D2",
+"CF653E",
+"CF1574D",
+"CF1943C",
+"CF1842C",
+"CF1904D2",
+"CF1525C",
+"CF1509C",
+"CF1970C3",
+"CF781C",
+"CF2176D",
+"CF1886D",
+"CF2260D",
+"CF2266E",
+"CF839C",
+"CF2244G",
+"CF1637D",
+"CF1783D",
+"CF835D",
+"CF1114D",
+"CF1108F",
+"CF1810E",
+"CF2027D2",
+"CF1918D",
+"CF1945G",
+"CF2064E",
+"CF2041C",
+"CF2238E",
+"CF2057E1",
+"CF2040E",
+"CF1606E",
+"CF1582F1",
+"CF2229F",
+"CF626F",
+"CF1225E",
+"CF2021E2",
+"CF1713E",
+"CF1666F",
+"CF2207E2",
+"CF1824B2",
+"CF906D",
+"CF1304F2",
+"CF793F",
+"CF932F",
+"CF1217E",
+"CF555E"
+],
+"Intro_Sets": [
+"CF831C",
+"CF1209G1"
+],
+"Intro_Sorting": [
+"CF1808B",
+"CF863B"
+],
+"Rect_Geo": [
+"CF1216C",
+"CF1555B"
+],
+"Binary_Search": [
+"CF1201C",
+"CF1520F1",
+"CF1117C",
+"CF782B",
+"CF847E",
+"CF1486D",
+"CF1866G",
+"CF818F"
+],
+"Binary_Search_Sorted_Array": [
+"CF702C"
+],
+"Flood_Fill": [
+"CF1365D"
+],
+"Func_Graphs": [
+"CF1020B",
+"CF1137D"
+],
+"Graph_Traversal": [
+"CF920E",
+"CF862B",
+"CF1176E",
+"CF1991E",
+"CF2154D"
+],
+"Greedy_Sorting": [
+"CF762B",
+"CF1158A",
+"CF321B",
+"CF1783C"
+],
+"Intro_Bitwise": [
+"CF1556D",
+"CF1338A",
+"CF1872E",
+"CF1017D",
+"CF1851F",
+"CF2185F",
+"CF1732C1",
+"CF1879D",
+"CF1368D",
+"CF1088D"
+],
+"Intro_Tree": [
+"CF860D"
+],
+"More_Prefix_Sums": [
+"CF295A",
+"CF816B",
+"CF276C",
+"CF2030D",
+"CF1722E",
+"CF245H"
+],
+"Prefix_Sums": [
+"CF1398C",
+"CF2008E",
+"CF1826D",
+"CF1291D",
+"CF2026D"
+],
+"Priority_Queues": [
+"CF2257E",
+"CF1805F1",
+"CF2085D",
+"CF1428E"
+],
+"Sorting_Custom": [
+"CF1000C",
+"CF632C",
+"CF1478C",
+"CF1472E"
+],
+"Two_Pointers": [
+"CF279B",
+"CF702C",
+"CF701C",
+"CF1777C",
+"CF814C",
+"CF1744F"
+],
+"All_Roots": [
+"CF1187E"
+],
+"Combinatorics": [
+"CF888D",
+"CF1462E2",
+"CF2211D",
+"CF2171G",
+"CF1929F"
+],
+"DP_Bitmasks": [
+"CF1316E",
+"CF1043F",
+"CF1103D",
+"CF1148G",
+"CF1292F"
+],
+"DP_Ranges": [
+"CF607B"
+],
+"DP_Trees": [
+"CF1689C",
+"CF161D",
+"CF1521D",
+"CF440D",
+"CF1528A",
+"CF1394D"
+],
+"DSU": [
+"CF468B"
+],
+"Digit_DP": [
+"CF628D"
+],
+"Divisibility": [
+"CF1514C",
+"CF1225D",
+"CF1536C",
+"CF1349A",
+"CF1499D"
+],
+"Hashing": [
+"CF1056E",
+"CF822E",
+"CF1418G",
+"CF1830C"
+],
+"Intro_DP": [
+"CF1418C",
+"CF1082E",
+"CF1472G"
+],
+"Intro_Sorted_Sets": [
+"CF1474C",
+"CF1802D",
+"CF878C"
+],
+"Knapsack_DP": [
+"CF687C",
+"CF1458B",
+"CF837D"
+],
+"LIS": [
+"CF977F",
+"CF10D"
+],
+"MST": [
+"CF472D",
+"CF1513D"
+],
+"Meet_In_The_Middle": [
+"CF888E",
+"CF1006F",
+"CF585D",
+"CF912E"
+],
+"Modular": [
+"CF1279D"
+],
+"PURS": [
+"CF1181D"
+],
+"Shortest_Paths": [
+"CF1627E"
+],
+"Sliding_Window": [
+"CF616D"
+],
+"Stacks": [
+"CF547B",
+"CF1483C"
+],
+"Ternary_Search": [
+"CF427E",
+"CF1355E",
+"CF2063D",
+"CF626E"
+],
+"TopoSort": [
+"CF919D",
+"CF510C",
+"CF1385E",
+"CF1476E"
+],
+"Tree_Diameter": [
+"CF755C"
+],
+"Unweighted_Shortest_Paths": [
+"CF2109D"
+],
+"Binary_Jump": [
+"CF1142B",
+"CF588E",
+"CF609E",
+"CF1843F2",
+"CF1000G",
+"CF1051F",
+"CF1140G"
+],
+"Bitsets": [
+"CF1444D"
+],
+"Centroid": [
+"CF342E",
+"CF321C",
+"CF776F",
+"CF715C",
+"CF1140G"
+],
+"Convex_Hull": [
+"CF1299C",
+"CF1195F"
+],
+"Convex_Hull_Trick": [
+"CF1083E",
+"CF660F"
+],
+"DC-DP": [
+"CF660F",
+"CF321E",
+"CF868F"
+],
+"DC-SRQ": [
+"CF840D"
+],
+"DP_SOS": [
+"CF383E",
+"CF1208F",
+"CF165E",
+"CF449D",
+"CF800D",
+"CF1326F2"
+],
+"Geo_Pri": [
+"CF598F"
+],
+"HLD": [
+"CF1254D",
+"CF1017G"
+],
+"Matrix_Expo": [
+"CF691E",
+"CF718C"
+],
+"Merging": [
+"CF600E",
+"CF1923E"
+],
+"RURQ": [
+"CF838B"
+],
+"Segtree_Ext": [
+"CF1179C"
+],
+"Sqrt": [
+"CF576C",
+"CF13E",
+"CF877F",
+"CF86D",
+"CF375D",
+"CF1254D",
+"CF1017G",
+"CF1178G"
+],
+"VTree": [
+"CF1923E",
+"CF613D",
+"CF1292D"
+],
+"kruskal-tree": [
+"CF1706E",
+"CF1416D",
+"CF1628E"
+],
+"Catalan": [
+"CF1924D"
+],
+"Comb_Sub": [
+"CF815C",
+"CF735E",
+"CF1280D"
+],
+"Count_Min": [
+"CF1197E",
+"CF997E"
+],
+"Critical": [
+"CF982F"
+],
+"DP_Broken-Profile": [
+"CF845F"
+],
+"DP_More": [
+"CF1101F",
+"CF1515E",
+"CF704B"
+],
+"Eulerian_Tours": [
+"CF508D",
+"CF1981D",
+"CF1361C",
+"CF528C"
+],
+"Eulers_Formula": [
+"CF1392I"
+],
+"Flow_LB": [
+"CF704D",
+"CF708D",
+"CF1416F"
+],
+"Game_Theory": [
+"CF812E",
+"CF768E",
+"CF850C"
+],
+"LCT": [
+"CF1344E",
+"CF117E",
+"CF603E",
+"CF1172E"
+],
+"Lagrange": [
+"CF1279F",
+"CF1661F"
+],
+"Matroid": [
+"CF2085D"
+],
+"Matroid_Isect": [
+"CF1284G"
+],
+"MinCostFlow": [
+"CF237E",
+"CF818G",
+"CF802N",
+"CF1316E",
+"CF2046D",
+"CF1307G",
+"CF1427G",
+"CF1107F"
+],
+"Min_Cut": [
+"CF808F",
+"CF1404E",
+"CF724E"
+],
+"Offline_Del": [
+"CF891C",
+"CF1140F",
+"CF1217F",
+"CF601E"
+],
+"Persistent": [
+"CF522D"
+],
+"SCC": [
+"CF894E",
+"CF1239D",
+"CF1534F2",
+"CF1475F",
+"CF776D",
+"CF1903F",
+"CF1089H"
+],
+"Segtree_Beats": [
+"CF438D",
+"CF679E",
+"CF855F",
+"CF453E",
+"CF793F",
+"CF1572F"
+],
+"Slope_Trick": [
+"CF866D",
+"CF1209H",
+"CF802O"
+],
+"Springboards": [
+"CF1396D",
+"CF815D"
+],
+"String_Search": [
+"CF1051E",
+"CF432D",
+"CF1313E",
+"CF1080E",
+"CF1326D2",
+"CF17E",
+"CF888G",
+"CF37C",
+"CF965E",
+"CF665E",
+"CF1055F",
+"CF963D",
+"CF1202E"
+],
+"String_Suffix": [
+"CF547E",
+"CF235C",
+"CF653F",
+"CF1073G",
+"CF1207G",
+"CF1063F",
+"CF1037H",
+"CF932G",
+"CF1081H"
+],
+"Suffix_Array": [
+"CF1090J"
+],
+"XOR_Basis": [
+"CF1427E",
+"CF1778E",
+"CF1902F",
+"CF1100F",
+"CF1101G",
+"CF1336E1",
+"CF1299D"
+],
+"random": [
+"CF364D",
+"CF840D",
+"CF444B",
+"CF442E"
+]
+}
