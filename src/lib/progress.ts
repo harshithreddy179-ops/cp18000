@@ -1,4 +1,4 @@
-import { DAYS, PHASES, WEEKS, type Day, type SlotKind, type Week } from '../data/plan'
+import { DAYS, PHASES, PLAN, WEEKS, type Day, type SlotKind, type Week } from '../data/plan'
 import type { State } from '../state/store'
 import { addDays, diffDays, isoToSec, secToISO, todayISO } from './dates'
 
@@ -18,6 +18,8 @@ export interface RDay {
   date: string
   cp: RSlot[]
   lc: string
+  lcOrig: string
+  lcSwap: boolean
 }
 
 export const lcKey = (slug: string) => `LC:${slug}`
@@ -60,6 +62,12 @@ export function resolvePlan(st: State): RDay[] {
     const t = st.cf?.solved[id]
     return t !== undefined && t < startSec
   }
+  const lcPre = (slug: string) => {
+    const t = st.lc?.solved[slug]
+    return t !== undefined && t < startSec
+  }
+  const lcPool = PLAN.lcExtras.filter((s) => !st.lc?.solved[s])
+  let lcNext = 0
   const out: RDay[] = []
   for (const w of WEEKS) {
     const daily = new Set(w.days.flatMap((d) => d.cp.map((c) => c.id)))
@@ -80,7 +88,13 @@ export function resolvePlan(st: State): RDay[] {
         }
         return { orig: c.id, id: c.id, slot: c.slot, from: c.from, swap: null }
       })
-      out.push({ d: d.d, k: d.k, w: w.w, type: d.type, date: addDays(start, d.d - 1), cp, lc: d.lc })
+      let lc = d.lc
+      let lcSwap = false
+      if (lcPre(d.lc) && lcNext < lcPool.length) {
+        lc = lcPool[lcNext++]
+        lcSwap = true
+      }
+      out.push({ d: d.d, k: d.k, w: w.w, type: d.type, date: addDays(start, d.d - 1), cp, lc, lcOrig: d.lc, lcSwap })
     }
   }
   return out

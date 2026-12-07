@@ -193,7 +193,7 @@ function WeekRow({
                       onUndoSwap={() => setSwap(c.orig, null)}
                     />
                   ))}
-                  {showLc && <ProblemRow id={lcKey(d.lc)} compact />}
+                  {showLc && <ProblemRow id={lcKey(d.lc)} compact swap={d.lcSwap ? 'auto' : null} orig={lcKey(d.lcOrig)} />}
                 </div>
               </div>
             )

@@ -95,6 +95,7 @@ export function shortId(id: string): string {
   if (id.startsWith('CF')) return id.slice(2)
   if (id.startsWith('CSES')) return id.slice(4)
   if (id.startsWith('AC')) return id.slice(2).replace('_', ' ').toUpperCase()
+  if (id.startsWith('LC:')) return PLAN.leetcode[id.slice(3)]?.t ?? id.slice(3)
   return id
 }
 

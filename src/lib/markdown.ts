@@ -50,7 +50,7 @@ export function renderMarkdown(src: string): { html: string; headings: Heading[]
     renderer: {
       heading(this: { parser: { parseInline: (t: Tokens.Generic[]) => string } }, tok: Tokens.Heading) {
         const inner = this.parser.parseInline(tok.tokens)
-        const plain = tok.text.replace(/[*_`]/g, '')
+        const plain = tok.text.replace(/[*`]/g, '')
         let id = slugify(plain) || `section`
         const n = seen.get(id) ?? 0
         seen.set(id, n + 1)
@@ -78,6 +78,11 @@ export function renderMarkdown(src: string): { html: string; headings: Heading[]
 }
 
 export function readingMinutes(src: string): number {
-  const words = src.replace(/```[\s\S]*?```/g, (m) => ' '.repeat(Math.floor(m.length / 12))).split(/\s+/).length
-  return Math.max(3, Math.round(words / 200))
+  let codeLines = 0
+  const prose = src.replace(/```[\s\S]*?```/g, (m) => {
+    codeLines += m.split('\n').length - 2
+    return ' '
+  })
+  const words = prose.split(/\s+/).filter(Boolean).length
+  return Math.max(3, Math.round(words / 220 + codeLines / 20))
 }

@@ -99,7 +99,7 @@ export default function Today() {
                   onUndoSwap={() => setSwap(c.orig, null)}
                 />
               ))}
-              <ProblemRow id={lcKey(rd.lc)} />
+              <ProblemRow id={lcKey(rd.lc)} swap={rd.lcSwap ? 'auto' : null} orig={lcKey(rd.lcOrig)} />
             </div>
             {swapMsg && <p className="note" style={{ marginTop: 10 }}>{swapMsg}</p>}
             <p className="faint" style={{ fontSize: 13, margin: '10px 2px 0' }}>
