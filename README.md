@@ -42,6 +42,14 @@ npm install && npm run dev
 The curriculum (weeks, topics, rating bands, classic problems) is in
 `scripts/curriculum.py`. The generator is deterministic.
 
+## Handbook PDF
+
+`public/handbook.pdf` is the whole handbook as a printable book (also linked from
+the Handbook page). To rebuild it after editing chapters, point `FONT_DIR` at the
+woff2 files of Archivo, Source Serif 4 and JetBrains Mono (the `@fontsource`
+packages have them) and run `FONT_DIR=... npm run pdf` (needs Python Playwright
+and Chrome).
+
 ## Data sources and credits
 
 - Codeforces problemset with ratings and tags (ratings as of 2026-10-24) via

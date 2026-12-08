@@ -9,7 +9,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "plan": "python3 scripts/build_plan.py"
+    "plan": "python3 scripts/build_plan.py",
+    "pdf": "node scripts/build_pdf.mjs > /tmp/handbook.html && python3 scripts/print_pdf.py /tmp/handbook.html public/handbook.pdf"
   },
   "dependencies": {
     "highlight.js": "11.12.0",

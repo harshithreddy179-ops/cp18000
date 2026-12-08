@@ -20,9 +20,14 @@ export default function Book() {
             which chapters to read. {read} of {CHAPTERS.length} read.
           </p>
         </div>
-        <Link className="btn" to="/book/00-start-here">
-          Start reading
-        </Link>
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+          <Link className="btn primary" to="/book/00-start-here">
+            Start reading
+          </Link>
+          <a className="btn" href="/handbook.pdf" download="1800-handbook.pdf">
+            Download PDF (159 pages)
+          </a>
+        </div>
       </div>
       {PARTS.map((part) => (
         <section className="toc-part" key={part} aria-label={part}>

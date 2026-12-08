@@ -65,7 +65,7 @@ Practice builds skill; rated rounds convert it into rating. Every week:
 
 - **Two rated rounds.** Div 2, Div 3, Div 4 and Educational rounds all count. If you miss one, do a **virtual contest** of an old round with the timer running.
 - **Upsolve within 48 hours.** After each round, solve the first problem you couldn't solve during the round. The Contests page shows an upsolve board for every round you've done.
-- **Don't fear rating drops.** Your rating will go down in some rounds. A 1300 player who does 80 rounds becomes 1700; a 1300 player who protects their rating stays 1300.
+- **Don't fear rating drops.** Your rating will go down in some rounds. Players who do every round and upsolve them keep climbing; players who skip rounds to protect their rating stay where they are.
 
 Chapter 33 covers contest strategy in detail: reading order, when to skip, how to avoid penalties.
 
