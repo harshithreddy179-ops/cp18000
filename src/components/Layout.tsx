@@ -4,7 +4,7 @@ import { DEFAULTS } from '../config'
 import { relTime } from '../lib/dates'
 import { nextRank } from '../lib/ranks'
 import { syncAll, useAppState } from '../state/store'
-import { IconBook, IconFlag, IconGear, IconList, IconMore, IconPlan, IconStats, IconSync, IconToday } from './Icons'
+import { IconBook, IconFlag, IconGear, IconList, IconMore, IconNote, IconPlan, IconStats, IconSync, IconToday } from './Icons'
 
 const NAV = [
   { to: '/', label: 'Today', icon: IconToday, end: true },
@@ -13,6 +13,7 @@ const NAV = [
   { to: '/problems', label: 'Problems', icon: IconList },
   { to: '/contests', label: 'Contests', icon: IconFlag },
   { to: '/stats', label: 'Stats', icon: IconStats },
+  { to: '/notebook', label: 'Notebook', icon: IconNote },
   { to: '/settings', label: 'Settings', icon: IconGear },
 ]
 

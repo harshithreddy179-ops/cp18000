@@ -1815,3 +1815,41 @@ h3 {
   color: var(--ink-2);
   font-size: 14px;
 }
+
+.pnote {
+  margin: 8px 0 0;
+  padding: 6px 10px;
+  border-left: 3px solid var(--accent);
+  background: var(--surface-2);
+  border-radius: 0 6px 6px 0;
+  font-size: 14px;
+  color: var(--ink);
+  white-space: pre-wrap;
+}
+
+.pnote-edit {
+  display: grid;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.pnote-edit textarea {
+  resize: vertical;
+  font-size: 14px;
+}
+
+.pactions .btn[aria-pressed='true'] {
+  background: var(--surface-2);
+}
+
+@media (max-width: 560px) {
+  .prow {
+    grid-template-columns: 30px minmax(0, 1fr);
+  }
+
+  .pactions {
+    grid-column: 2;
+    justify-content: flex-start;
+    margin-top: -4px;
+  }
+}

@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react'
 import { DEFAULTS } from '../config'
-import { todayISO } from '../lib/dates'
+import { addDays, todayISO } from '../lib/dates'
 
 export interface Settings {
   cfHandle: string
@@ -68,6 +68,8 @@ export interface State {
   marks: Record<string, string> // problem id or "LC:slug" -> ISO date marked solved by hand
   swaps: Record<string, string> // planned problem id -> replacement id
   read: Record<string, string> // chapter id -> ISO date read
+  notes: Record<string, { text: string; at: string }> // problem id -> your one-line key idea
+  resolve: Record<string, string> // problem id -> ISO date when it's due for a re-solve
   cf: CfData | null
   lc: LcData | null
   upcoming: { fetchedAt: number; list: UpcomingContest[] } | null
@@ -80,6 +82,8 @@ const KEY = {
   marks: 'cp18.marks',
   swaps: 'cp18.swaps',
   read: 'cp18.read',
+  notes: 'cp18.notes',
+  resolve: 'cp18.resolve',
   cf: 'cp18.cf',
   lc: 'cp18.lc',
   upcoming: 'cp18.upcoming',
@@ -117,6 +121,8 @@ let state: State = {
   marks: load(KEY.marks, {}),
   swaps: load(KEY.swaps, {}),
   read: load(KEY.read, {}),
+  notes: load(KEY.notes, {}),
+  resolve: load(KEY.resolve, {}),
   cf: load<CfData | null>(KEY.cf, null),
   lc: load<LcData | null>(KEY.lc, null),
   upcoming: load(KEY.upcoming, null),
@@ -199,6 +205,22 @@ export function setRead(chapter: string, read: boolean) {
   if (read) r[chapter] = todayISO()
   else delete r[chapter]
   set({ read: r })
+}
+
+export function setNote(id: string, text: string) {
+  const notes = { ...state.notes }
+  const t = text.trim()
+  if (t) notes[id] = { text: t, at: notes[id]?.at ?? todayISO() }
+  else delete notes[id]
+  set({ notes })
+}
+
+/** Schedule a re-solve in `days` days, or clear it when days is null. */
+export function scheduleResolve(id: string, days: number | null) {
+  const resolve = { ...state.resolve }
+  if (days === null) delete resolve[id]
+  else resolve[id] = addDays(todayISO(), days)
+  set({ resolve })
 }
 
 // ------------------------------------------------------------------ Codeforces
@@ -383,6 +405,8 @@ export function exportProgress(): string {
       marks: state.marks,
       swaps: state.swaps,
       read: state.read,
+      notes: state.notes,
+      resolve: state.resolve,
       lcSolved: state.lc?.solved ?? {},
     },
     null,
@@ -400,6 +424,8 @@ export function importProgress(text: string): string | null {
       marks: { ...state.marks, ...(j.marks || {}) },
       swaps: { ...state.swaps, ...(j.swaps || {}) },
       read: { ...state.read, ...(j.read || {}) },
+      notes: { ...state.notes, ...(j.notes || {}) },
+      resolve: { ...state.resolve, ...(j.resolve || {}) },
       lc: lc ? { ...lc, solved: { ...(j.lcSolved || {}), ...lc.solved } } : lc,
     })
     applyTheme(state.settings.theme)
@@ -410,6 +436,6 @@ export function importProgress(text: string): string | null {
 }
 
 export function resetProgress() {
-  set({ marks: {}, swaps: {}, read: {}, cf: null, lc: null, standings: {} })
+  set({ marks: {}, swaps: {}, read: {}, notes: {}, resolve: {}, cf: null, lc: null, standings: {} })
 }
 

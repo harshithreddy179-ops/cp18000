@@ -99,6 +99,12 @@ export function shortId(id: string): string {
   return id
 }
 
+/** min and max Codeforces rating among a week's daily problems */
+export function weekRatingRange(w: Week): [number, number] {
+  const rs = w.days.flatMap((d) => d.cp.map((c) => PLAN.problems[c.id]?.r).filter((r): r is number => !!r))
+  return rs.length ? [Math.min(...rs), Math.max(...rs)] : w.band
+}
+
 export const ALL_TAGS: string[] = Array.from(
   new Set(Object.values(PLAN.problems).flatMap((p) => p.t ?? [])),
 ).sort()

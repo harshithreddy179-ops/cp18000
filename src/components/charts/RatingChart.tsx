@@ -99,7 +99,7 @@ export default function RatingChart({ history, startDate, plan, goal }: Props) {
           return (
             <g key={k.key}>
               <rect x={M.l} width={W - M.l - M.r} y={y(b)} height={hgt} fill={`var(--rank-${k.key})`} opacity={0.11} />
-              {hgt >= 16 && (
+              {hgt >= 16 && W >= 520 && (
                 <text x={W - M.r - 6} y={y(a) - 5} fontSize="11" textAnchor="end" fill="var(--ink-3)">
                   {k.key === 'cm' ? 'Candidate Master' : k.name}
                 </text>

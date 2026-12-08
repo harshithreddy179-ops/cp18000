@@ -9,6 +9,7 @@ import Contests from './pages/Contests'
 import Settings from './pages/Settings'
 import More from './pages/More'
 import NotFound from './pages/NotFound'
+import Notebook from './pages/Notebook'
 
 const Chapter = lazy(() => import('./pages/Chapter'))
 const Stats = lazy(() => import('./pages/Stats'))
@@ -27,6 +28,7 @@ const router = createBrowserRouter([
       { path: 'problems', element: <Problems /> },
       { path: 'contests', element: <Contests /> },
       { path: 'stats', element: <Suspense fallback={fallback}><Stats /></Suspense> },
+      { path: 'notebook', element: <Notebook /> },
       { path: 'settings', element: <Settings /> },
       { path: 'more', element: <More /> },
       { path: '*', element: <NotFound /> },

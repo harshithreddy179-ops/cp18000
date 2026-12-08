@@ -3,7 +3,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { IconChevron } from '../components/Icons'
 import ProblemRow from '../components/ProblemRow'
 import { CHAPTER_BY_ID } from '../book/chapters'
-import { PHASES, TOTAL_DAYS, WEEKS, type Week } from '../data/plan'
+import { PHASES, TOTAL_DAYS, WEEKS, weekRatingRange, type Week } from '../data/plan'
 import { fmtDay } from '../lib/dates'
 import { dayIndex, isSolved, lcKey, nextAlternate, totals, type RDay } from '../lib/progress'
 import { rankVar } from '../lib/ranks'
@@ -155,7 +155,7 @@ function WeekRow({
               )
             })}
             <span className="muted" style={{ fontSize: 13 }}>
-              Codeforces problems rated {week.band[0]} to {week.band[1]}
+              Codeforces problems rated {weekRatingRange(week)[0]} to {weekRatingRange(week)[1]}
             </span>
           </div>
           {msg && <p className="note">{msg}</p>}

@@ -4,8 +4,8 @@ import ProblemRow from '../components/ProblemRow'
 import RatingLadder from '../components/RatingLadder'
 import { DEFAULTS } from '../config'
 import { CHAPTER_BY_ID } from '../book/chapters'
-import { phaseOf, TOTAL_DAYS, WEEKS, type Week } from '../data/plan'
-import { fmtDay, fmtDayYear, fmtTime, relTime, secToISO } from '../lib/dates'
+import { phaseOf, TOTAL_DAYS, WEEKS, weekRatingRange, type Week } from '../data/plan'
+import { fmtDay, fmtDayYear, fmtTime, relTime, secToISO, todayISO } from '../lib/dates'
 import {
   activity,
   backlog,
@@ -14,6 +14,7 @@ import {
   daySolved,
   lcKey,
   nextAlternate,
+  plannedCurve,
   resolvePlan,
   streak,
   totals,
@@ -44,6 +45,22 @@ export default function Today() {
   const sk = streak(act)
   const rating = st.cf?.rating ?? (st.cf ? null : DEFAULTS.startRating)
   const weekDays = rdays.filter((r) => r.w === week.w)
+  const todayIso = todayISO()
+  const resolveDue = Object.entries(st.resolve)
+    .filter(([, d]) => d <= todayIso)
+    .map(([id]) => id)
+  const [rlo, rhi] = weekRatingRange(week)
+  const expected = (() => {
+    const pts = plannedCurve(DEFAULTS.startRating)
+    const d = Math.min(Math.max(idx, 1), TOTAL_DAYS)
+    for (let i = 1; i < pts.length; i++)
+      if (d <= pts[i].day) {
+        const a = pts[i - 1]
+        const b = pts[i]
+        return Math.round(a.rating + ((b.rating - a.rating) * (d - a.day)) / Math.max(1, b.day - a.day))
+      }
+    return DEFAULTS.goalRating
+  })()
 
   function doSwap(w: Week, c: RSlot) {
     const rep = nextAlternate(w, rdays, st, c.id)
@@ -80,6 +97,9 @@ export default function Today() {
           <p className="lede">{week.focus}</p>
 
           <RatingLadder rating={rating} goal={DEFAULTS.goalRating} max={st.cf?.maxRating} />
+          <p className="faint" style={{ margin: '4px 0 0', fontSize: 13 }}>
+            The plan expects about {expected} around now and {phase.goal} by the end of week {phase.weeks[1]}.
+          </p>
 
           <section className="section" aria-labelledby="today-problems">
             <div className="section-head">
@@ -123,6 +143,22 @@ export default function Today() {
               })}
             </div>
           </section>
+
+          {resolveDue.length > 0 && (
+            <section className="section" aria-labelledby="resolve">
+              <div className="section-head">
+                <h2 id="resolve">Re-solve today</h2>
+                <Link to="/notebook" className="muted" style={{ fontSize: 14 }}>
+                  {resolveDue.length} due, open notebook
+                </Link>
+              </div>
+              <div className="plist">
+                {resolveDue.slice(0, 4).map((id) => (
+                  <ProblemRow key={id} id={id} compact />
+                ))}
+              </div>
+            </section>
+          )}
 
           {bl.length > 0 && (
             <section className="section" aria-labelledby="backlog">
@@ -168,7 +204,7 @@ export default function Today() {
             <h3>This week</h3>
             <WeekStrip days={weekDays} cur={cur} />
             <p className="muted" style={{ margin: '10px 0 0', fontSize: 13 }}>
-              Problems rated {week.band[0]} to {week.band[1]}. <Link to={`/plan#w${week.w}`}>Open week {week.w}</Link>
+              Codeforces problems rated {rlo} to {rhi}. <Link to={`/plan#w${week.w}`}>Open week {week.w}</Link>
             </p>
           </div>
 

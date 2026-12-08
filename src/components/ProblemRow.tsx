@@ -1,9 +1,10 @@
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { lcProblem, lcUrl, problem, SLOT_HINT, SLOT_LABEL, SOURCE_LABEL, shortId, type SlotKind } from '../data/plan'
 import { rankVar } from '../lib/ranks'
 import { isAuto, isSolved } from '../lib/progress'
-import { toggleMark, useAppState } from '../state/store'
-import { IconCheck, IconSwap } from './Icons'
+import { scheduleResolve, setNote, toggleMark, useAppState } from '../state/store'
+import { fmtDay, todayISO } from '../lib/dates'
+import { IconCheck, IconPencil, IconRepeat, IconSwap } from './Icons'
 
 interface Props {
   id: string // plan problem id, or "LC:slug"
@@ -19,7 +20,12 @@ interface Props {
 
 export default function ProblemRow({ id, slot, swap, orig, fromWeek, compact, onSwap, onUndoSwap, dayLabel }: Props) {
   const st = useAppState()
+  const [editing, setEditing] = useState(false)
+  const [draft, setDraft] = useState('')
   const isLc = id.startsWith('LC:')
+  const note = st.notes[id]
+  const due = st.resolve[id]
+  const dueNow = !!due && due <= todayISO()
   const solved = isSolved(id, st)
   const auto = isAuto(id, st)
 
@@ -90,9 +96,66 @@ export default function ProblemRow({ id, slot, swap, orig, fromWeek, compact, on
             </span>
           )}
           {swap === 'manual' && orig && <span className="swapped">swapped from {shortId(orig)}</span>}
+          {due && <span className="swapped">{dueNow ? 're-solve due' : `re-solve on ${fmtDay(due)}`}</span>}
         </div>
+        {note && !editing && (
+          <p className="pnote" onDoubleClick={() => { setDraft(note.text); setEditing(true) }}>
+            {note.text}
+          </p>
+        )}
+        {editing && (
+          <form
+            className="pnote-edit"
+            onSubmit={(e) => {
+              e.preventDefault()
+              setNote(id, draft)
+              setEditing(false)
+            }}
+          >
+            <textarea
+              className="input"
+              rows={2}
+              autoFocus
+              value={draft}
+              placeholder="The key idea, in one line. E.g. sort by end time, then greedy."
+              onChange={(e) => setDraft(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                  e.preventDefault()
+                  setNote(id, draft)
+                  setEditing(false)
+                }
+                if (e.key === 'Escape') setEditing(false)
+              }}
+              aria-label={`Note for ${name}`}
+            />
+            <div style={{ display: 'flex', gap: 6 }}>
+              <button className="btn small primary" type="submit">Save note</button>
+              <button className="btn small ghost" type="button" onClick={() => setEditing(false)}>Cancel</button>
+            </div>
+          </form>
+        )}
       </div>
       <div className="pactions">
+        <button
+          className="btn small ghost"
+          onClick={() => { setDraft(note?.text ?? ''); setEditing((v) => !v) }}
+          title={note ? 'Edit your note' : 'Write the key idea in one line'}
+          aria-label={note ? `Edit note for ${name}` : `Add note for ${name}`}
+          aria-pressed={editing}
+        >
+          <IconPencil />
+        </button>
+        <button
+          className="btn small ghost"
+          onClick={() => scheduleResolve(id, due ? null : 7)}
+          title={due ? 'Remove from the re-solve list' : 'Needed help? Re-solve it from scratch in 7 days'}
+          aria-label={due ? `Cancel re-solve for ${name}` : `Re-solve ${name} in 7 days`}
+          aria-pressed={!!due}
+          style={due ? { color: 'var(--ink)' } : undefined}
+        >
+          <IconRepeat />
+        </button>
         {swap === 'manual' && onUndoSwap && (
           <button className="btn small ghost" onClick={onUndoSwap} title="Go back to the original problem">
             Undo swap

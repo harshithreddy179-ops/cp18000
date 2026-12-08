@@ -75,8 +75,13 @@ export default function Stats() {
 
       <div className="stat-row" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))' }}>
         <div className="stat">
-          <b style={{ color: `var(--rank-${rankOf(cf?.rating ?? startRating).key})` }}>{cf?.rating ?? '—'}</b>
-          <span>rating{cf?.maxRating ? `, peak ${cf.maxRating}` : ''}</span>
+          <b>{cf?.rating ?? '—'}</b>
+          <span>
+            <span className="rating" style={{ ['--dot' as string]: `var(--rank-${rankOf(cf?.rating ?? startRating).key})`, fontWeight: 500, color: 'inherit' }}>
+              {rankOf(cf?.rating ?? startRating).name}
+            </span>
+            {cf?.maxRating ? `, peak ${cf.maxRating}` : ''}
+          </span>
         </div>
         <div className="stat">
           <b>{cf?.history.length ?? 0}</b>
